@@ -985,3 +985,4 @@ Further device support has been made with the assistance of users. Please consid
 - [cmurken](https://github.com/cmurken) for contributing support for Pro Breeze 40" Bladeless tower fan.
 - [WebWire-NL](https://github.com/WebWire-NL) for contributing support for Cecotec Conga 11090 Spin Revolution Home&Wash mopping vacuum.
 - [doaelectronics-coder](https://github.com/doaelectronics-coder) for contributing improvements to Atorch DT20HBW.
+- [Lyteral](https://github.com/Lyteral) for contributing support for Blaupunkt BLP08P1V1MR32 air-water heat pump.
