@@ -242,7 +242,6 @@
 - Aquaviva AVH15S combo air-water heat pump
 - Arçelik AHPH-MM series combo air-water heat pump
 - Axen KS-100W/EN8BP combo heat pump (rebranded as Arielli)
-- Blaupunkt BLP08P1V1MR32 air-water heat pump
 - Chiltrix CX50 combo heat pump
 - City Energy L10WFE gas water heater
 - Deakon EVI DC inverter heat pump
