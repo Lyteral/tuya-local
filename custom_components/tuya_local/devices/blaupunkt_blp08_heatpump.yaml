@@ -1,0 +1,424 @@
+name: Air-water heat pump
+products:
+  - id: 7g1r5d4f4p77cpq4
+    manufacturer: Blaupunkt
+    model: BLP08P1V1MR32
+entities:
+  - entity: climate
+    dps:
+      - id: 1
+        type: boolean
+        name: hvac_mode
+        mapping:
+          - dps_val: false
+            value: "off"
+          - dps_val: true
+            value: heat
+      - id: 2
+        type: string
+        name: preset_mode
+        mapping:
+          - dps_val: smart
+            value: comfort
+          - dps_val: strong
+            value: boost
+          - dps_val: mute
+            value: sleep
+      - id: 6
+        type: string
+        name: temperature_unit
+        mapping:
+          - dps_val: c
+            value: C
+          - dps_val: f
+            value: F
+      - id: 108
+        type: integer
+        name: current_temperature
+  - entity: select
+    translation_key: heat_pump_mode
+    category: config
+    dps:
+      - id: 5
+        type: string
+        name: option
+        mapping:
+          - dps_val: heat
+            value: heat
+          - dps_val: hotwater
+            value: hotwater
+          - dps_val: cool
+            value: cool
+          - dps_val: hotwater_heat
+            value: hotwater_heat
+          - dps_val: hotwater_cool
+            value: hotwater_cool
+  - entity: binary_sensor
+    class: problem
+    category: diagnostic
+    dps:
+      - id: 15
+        type: bitfield
+        name: sensor
+        mapping:
+          - dps_val: 0
+            value: false
+          - value: true
+      - id: 15
+        type: bitfield
+        name: fault_code
+  - entity: sensor
+    translation_key: inlet_temperature
+    class: temperature
+    dps:
+      - id: 101
+        type: integer
+        name: sensor
+        unit: C
+        class: measurement
+  - entity: sensor
+    translation_key: outlet_temperature
+    class: temperature
+    dps:
+      - id: 102
+        type: integer
+        name: sensor
+        unit: C
+        class: measurement
+  - entity: sensor
+    translation_key: ambient_temperature
+    class: temperature
+    dps:
+      - id: 103
+        type: integer
+        name: sensor
+        unit: C
+        class: measurement
+  - entity: sensor
+    name: Exhaust temperature
+    class: temperature
+    category: diagnostic
+    dps:
+      - id: 104
+        type: integer
+        name: sensor
+        unit: C
+        class: measurement
+  - entity: sensor
+    name: Suction temperature
+    class: temperature
+    category: diagnostic
+    dps:
+      - id: 105
+        type: integer
+        name: sensor
+        unit: C
+        class: measurement
+  - entity: sensor
+    name: Evaporator coil temperature
+    class: temperature
+    category: diagnostic
+    dps:
+      - id: 106
+        type: integer
+        name: sensor
+        unit: C
+        class: measurement
+  - entity: sensor
+    name: Condenser coil temperature
+    class: temperature
+    category: diagnostic
+    dps:
+      - id: 107
+        type: integer
+        name: sensor
+        unit: C
+        class: measurement
+  - entity: sensor
+    name: Tank temperature
+    class: temperature
+    dps:
+      - id: 108
+        type: integer
+        name: sensor
+        unit: C
+        class: measurement
+  - entity: sensor
+    name: Heatsink temperature
+    class: temperature
+    category: diagnostic
+    dps:
+      - id: 113
+        type: integer
+        name: sensor
+        unit: C
+        class: measurement
+  - entity: sensor
+    name: Main expansion valve
+    icon: "mdi:valve"
+    category: diagnostic
+    dps:
+      - id: 109
+        type: integer
+        name: sensor
+        unit: steps
+        class: measurement
+  - entity: sensor
+    name: Auxiliary expansion valve
+    icon: "mdi:valve"
+    category: diagnostic
+    dps:
+      - id: 111
+        type: integer
+        name: sensor
+        unit: steps
+        class: measurement
+  - entity: sensor
+    name: Compressor current
+    class: current
+    category: diagnostic
+    dps:
+      - id: 112
+        type: integer
+        name: sensor
+        unit: A
+        class: measurement
+  - entity: sensor
+    name: DC bus voltage
+    class: voltage
+    category: diagnostic
+    dps:
+      - id: 114
+        type: integer
+        name: sensor
+        unit: V
+        class: measurement
+  - entity: sensor
+    name: Compressor frequency
+    class: frequency
+    category: diagnostic
+    dps:
+      - id: 115
+        type: integer
+        name: sensor
+        unit: Hz
+        class: measurement
+  - entity: sensor
+    name: Fan 1 speed
+    icon: "mdi:fan"
+    category: diagnostic
+    dps:
+      - id: 116
+        type: integer
+        name: sensor
+        unit: rpm
+        class: measurement
+  - entity: sensor
+    name: Fan 2 speed
+    icon: "mdi:fan"
+    category: diagnostic
+    dps:
+      - id: 117
+        type: integer
+        name: sensor
+        unit: rpm
+        class: measurement
+  - entity: number
+    name: Heating temperature
+    class: temperature
+    category: config
+    dps:
+      - id: 118
+        type: base64
+        name: value
+        optional: true
+        force: true
+        unit: C
+        mask: "00000000000000000000000000000000FFFFFFFF000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"  # yamllint disable-line rule:line-length
+        mask_signed: true
+        range:
+          min: 25
+          max: 45
+  - entity: number
+    name: Hot water temperature
+    class: temperature
+    category: config
+    dps:
+      - id: 118
+        type: base64
+        name: value
+        optional: true
+        force: true
+        unit: C
+        mask: "0000000000000000FFFFFFFF0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"  # yamllint disable-line rule:line-length
+        mask_signed: true
+        range:
+          min: 30
+          max: 50
+  - entity: sensor
+    name: Heating hysteresis
+    icon: "mdi:thermometer-lines"
+    category: diagnostic
+    dps:
+      - id: 118
+        type: base64
+        name: sensor
+        optional: true
+        force: true
+        mask: "FFFFFFFF00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"  # yamllint disable-line rule:line-length
+        mask_signed: true
+        unit: K
+  - entity: sensor
+    name: Hot water hysteresis
+    icon: "mdi:thermometer-lines"
+    category: diagnostic
+    dps:
+      - id: 118
+        type: base64
+        name: sensor
+        optional: true
+        force: true
+        mask: "00000000FFFFFFFF000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"  # yamllint disable-line rule:line-length
+        mask_signed: true
+        unit: K
+  - entity: sensor
+    name: Cooling temperature
+    class: temperature
+    category: diagnostic
+    dps:
+      - id: 118
+        type: base64
+        name: sensor
+        optional: true
+        force: true
+        mask: "000000000000000000000000FFFFFFFF00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"  # yamllint disable-line rule:line-length
+        mask_signed: true
+        unit: C
+  - entity: sensor
+    name: Water temperature compensation
+    icon: "mdi:thermometer-plus"
+    category: diagnostic
+    dps:
+      - id: 118
+        type: base64
+        name: sensor
+        optional: true
+        force: true
+        mask: "0000000000000000000000000000000000000000FFFFFFFF0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"  # yamllint disable-line rule:line-length
+        mask_signed: true
+        unit: K
+  - entity: sensor
+    name: Disinfection interval
+    icon: "mdi:calendar-sync"
+    category: diagnostic
+    dps:
+      - id: 118
+        type: base64
+        name: sensor
+        optional: true
+        force: true
+        mask: "000000000000000000000000000000000000000000000000FFFFFFFF00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"  # yamllint disable-line rule:line-length
+        mask_signed: true
+        unit: d
+  - entity: sensor
+    name: Disinfection temperature
+    class: temperature
+    category: diagnostic
+    dps:
+      - id: 118
+        type: base64
+        name: sensor
+        optional: true
+        force: true
+        mask: "000000000000000000000000000000000000000000000000000000000000000000000000FFFFFFFF00000000000000000000000000000000000000000000000000000000000000000000000000000000"  # yamllint disable-line rule:line-length
+        mask_signed: true
+        unit: C
+  - entity: sensor
+    name: Weather compensation
+    icon: "mdi:weather-partly-cloudy"
+    category: diagnostic
+    dps:
+      - id: 118
+        type: base64
+        name: sensor
+        optional: true
+        force: true
+        mask: "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000FFFFFFFF0000000000000000000000000000000000000000000000000000000000000000"  # yamllint disable-line rule:line-length
+        mask_signed: true
+  - entity: sensor
+    name: Weather compensation start
+    class: temperature
+    category: diagnostic
+    dps:
+      - id: 118
+        type: base64
+        name: sensor
+        optional: true
+        force: true
+        mask: "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000FFFFFFFF00000000000000000000000000000000000000000000000000000000"  # yamllint disable-line rule:line-length
+        mask_signed: true
+        unit: C
+  - entity: sensor
+    name: Weather compensation coefficient
+    icon: "mdi:chart-line"
+    category: diagnostic
+    dps:
+      - id: 118
+        type: base64
+        name: sensor
+        optional: true
+        force: true
+        mask: "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000FFFFFFFF000000000000000000000000000000000000000000000000"  # yamllint disable-line rule:line-length
+        mask_signed: true
+  - entity: sensor
+    name: Pump interval
+    icon: "mdi:pump"
+    category: diagnostic
+    dps:
+      - id: 118
+        type: base64
+        name: sensor
+        optional: true
+        force: true
+        mask: "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000FFFFFFFF"  # yamllint disable-line rule:line-length
+        mask_signed: true
+        unit: min
+  - entity: sensor
+    name: Pump maximum speed
+    icon: "mdi:pump"
+    category: diagnostic
+    dps:
+      - id: 121
+        type: base64
+        name: sensor
+        optional: true
+        force: true
+        mask: "FFFFFFFF00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"  # yamllint disable-line rule:line-length
+        mask_signed: true
+        unit: "%"
+  - entity: sensor
+    name: Pump minimum speed
+    icon: "mdi:pump"
+    category: diagnostic
+    dps:
+      - id: 121
+        type: base64
+        name: sensor
+        optional: true
+        force: true
+        mask: "00000000FFFFFFFF000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"  # yamllint disable-line rule:line-length
+        mask_signed: true
+        unit: "%"
+  - entity: sensor
+    name: Target temperature difference
+    icon: "mdi:thermometer-lines"
+    category: diagnostic
+    dps:
+      - id: 121
+        type: base64
+        name: sensor
+        optional: true
+        force: true
+        mask: "000000000000000000000000FFFFFFFF00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"  # yamllint disable-line rule:line-length
+        mask_signed: true
+        unit: K
